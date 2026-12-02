@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1030" viewBox="0 0 1240 1030" role="img" aria-labelledby="title desc">
+  <title id="title">Diagrama de clases — Clínica Veterinaria San Roque</title>
+  <desc id="desc">Clases de interfaz, clínica, agenda, atenciones, cobros y jerarquía Animal con sus tres especies.</desc>
+  <defs>
+    <style>
+      .box { fill: #fff; stroke: #243b53; stroke-width: 2; }
+      .head { fill: #d9eaf7; stroke: #243b53; stroke-width: 2; }
+      .name { font: bold 16px Arial, sans-serif; fill: #102a43; text-anchor: middle; }
+      .text { font: 13px Arial, sans-serif; fill: #243b53; }
+      .line { stroke: #486581; stroke-width: 2; fill: none; }
+      .inherit { stroke: #486581; stroke-width: 2; fill: #fff; }
+      .caption { font: 12px Arial, sans-serif; fill: #486581; }
+    </style>
+  </defs>
+
+  <!-- Domain hierarchy -->
+  <g>
+    <rect class="box" x="420" y="25" width="400" height="140" rx="5"/>
+    <path class="head" d="M425 25h390a5 5 0 0 1 5 5v30H420V30a5 5 0 0 1 5-5z"/>
+    <text class="name" x="620" y="49">Animal (abstracta)</text>
+    <text class="text" x="438" y="82">numeroFicha, nombre, edad, peso</text>
+    <text class="text" x="438" y="104">nombreDueno, telefonoDueno</text>
+    <text class="text" x="438" y="135">getEspecie(), getTarifaConsulta(), getRecargoConsulta()</text>
+  </g>
+  <g>
+    <rect class="box" x="35" y="225" width="300" height="110" rx="5"/>
+    <path class="head" d="M40 225h290a5 5 0 0 1 5 5v30H35v-30a5 5 0 0 1 5-5z"/>
+    <text class="name" x="185" y="249">Perro</text>
+    <text class="text" x="52" y="285">Tarifa $25</text>
+    <text class="text" x="52" y="309">Recargo $5 si peso &gt; 25 kg</text>
+  </g>
+  <g>
+    <rect class="box" x="470" y="225" width="300" height="110" rx="5"/>
+    <path class="head" d="M475 225h290a5 5 0 0 1 5 5v30H470v-30a5 5 0 0 1 5-5z"/>
+    <text class="name" x="620" y="249">Gato</text>
+    <text class="text" x="487" y="294">Tarifa $20</text>
+  </g>
+  <g>
+    <rect class="box" x="905" y="225" width="300" height="110" rx="5"/>
+    <path class="head" d="M910 225h290a5 5 0 0 1 5 5v30H905v-30a5 5 0 0 1 5-5z"/>
+    <text class="name" x="1055" y="249">Conejo</text>
+    <text class="text" x="922" y="294">Tarifa $18</text>
+  </g>
+  <path class="line" d="M620 165v32H185v28M620 197v28M620 197h435v28"/>
+  <path class="inherit" d="M177 225l8-12 8 12z"/>
+  <path class="inherit" d="M612 225l8-12 8 12z"/>
+  <path class="inherit" d="M1047 225l8-12 8 12z"/>
+
+  <!-- Application and UI -->
+  <g>
+    <rect class="box" x="35" y="420" width="300" height="130" rx="5"/>
+    <path class="head" d="M40 420h290a5 5 0 0 1 5 5v30H35v-30a5 5 0 0 1 5-5z"/>
+    <text class="name" x="185" y="444">Main</text>
+    <text class="text" x="52" y="484">Carga pacientes iniciales</text>
+    <text class="text" x="52" y="508">Inicia interfaz o modo consola</text>
+    <text class="text" x="52" y="532">main(String[] args)</text>
+  </g>
+  <g>
+    <rect class="box" x="470" y="420" width="300" height="130" rx="5"/>
+    <path class="head" d="M475 420h290a5 5 0 0 1 5 5v30H470v-30a5 5 0 0 1 5-5z"/>
+    <text class="name" x="620" y="444">VentanaClinica (JFrame)</text>
+    <text class="text" x="487" y="484">Registrar / buscar pacientes</text>
+    <text class="text" x="487" y="508">Gestionar turnos y cobros</text>
+    <text class="text" x="487" y="532">Mostrar resumen diario</text>
+  </g>
+  <g>
+    <rect class="box" x="905" y="420" width="300" height="130" rx="5"/>
+    <path class="head" d="M910 420h290a5 5 0 0 1 5 5v30H905v-30a5 5 0 0 1 5-5z"/>
+    <text class="name" x="1055" y="444">Clinica</text>
+    <text class="text" x="922" y="484">ArrayList&lt;Animal&gt; pacientes</text>
+    <text class="text" x="922" y="508">Registrar, listar y buscar</text>
+    <text class="text" x="922" y="532">Atenciones y resumen diario</text>
+  </g>
+  <path class="line" d="M335 485h135M770 485h135"/>
+  <path class="inherit" d="M470 477l12 8-12 8z"/>
+  <path class="inherit" d="M905 477l12 8-12 8z"/>
+  <text class="caption" x="385" y="473">inicia</text>
+  <text class="caption" x="820" y="473">usa</text>
+
+  <!-- Scheduling and billing -->
+  <g>
+    <rect class="box" x="35" y="650" width="270" height="145" rx="5"/>
+    <path class="head" d="M40 650h260a5 5 0 0 1 5 5v30H35v-30a5 5 0 0 1 5-5z"/>
+    <text class="name" x="170" y="674">Agenda</text>
+    <text class="text" x="52" y="714">Atencion[8] turnos</text>
+    <text class="text" x="52" y="738">Disponibilidad y asignación</text>
+    <text class="text" x="52" y="762">Horario: 09:00–16:00</text>
+  </g>
+  <g>
+    <rect class="box" x="350" y="650" width="270" height="145" rx="5"/>
+    <path class="head" d="M355 650h260a5 5 0 0 1 5 5v30H350v-30a5 5 0 0 1 5-5z"/>
+    <text class="name" x="485" y="674">Atencion</text>
+    <text class="text" x="367" y="714">indiceTurno, paciente</text>
+    <text class="text" x="367" y="738">vacunasAplicadas</text>
+    <text class="text" x="367" y="762">DetalleCobro cobro</text>
+  </g>
+  <g>
+    <rect class="box" x="665" y="650" width="270" height="145" rx="5"/>
+    <path class="head" d="M670 650h260a5 5 0 0 1 5 5v30H665v-30a5 5 0 0 1 5-5z"/>
+    <text class="name" x="800" y="674">Cobro</text>
+    <text class="text" x="682" y="714">calcular(Animal)</text>
+    <text class="text" x="682" y="738">calcular(Animal, vacunas)</text>
+    <text class="text" x="682" y="762">Consulta + vacunas</text>
+  </g>
+  <g>
+    <rect class="box" x="980" y="650" width="225" height="145" rx="5"/>
+    <path class="head" d="M985 650h215a5 5 0 0 1 5 5v30H980v-30a5 5 0 0 1 5-5z"/>
+    <text class="name" x="1092" y="674">ResumenDiario</text>
+    <text class="text" x="995" y="714">Recaudación</text>
+    <text class="text" x="995" y="738">Atenciones por especie</text>
+    <text class="text" x="995" y="762">Vacunas aplicadas</text>
+  </g>
+  <path class="line" d="M1055 550v55H170v45M1055 605H485v45M1055 605H800v45M1055 605v45"/>
+  <path class="inherit" d="M162 650l8-12 8 12z"/>
+  <path class="inherit" d="M477 650l8-12 8 12z"/>
+  <path class="inherit" d="M792 650l8-12 8 12z"/>
+  <path class="inherit" d="M1084 650l8-12 8 12z"/>
+  <text class="caption" x="187" y="628">gestiona</text>
+  <text class="caption" x="502" y="628">registra</text>
+  <text class="caption" x="815" y="628">calcula</text>
+  <text class="caption" x="1105" y="628">construye</text>
+
+  <g>
+    <rect class="box" x="350" y="850" width="270" height="130" rx="5"/>
+    <path class="head" d="M355 850h260a5 5 0 0 1 5 5v30H350v-30a5 5 0 0 1 5-5z"/>
+    <text class="name" x="485" y="874">DetalleCobro</text>
+    <text class="text" x="367" y="914">valorConsulta</text>
+    <text class="text" x="367" y="938">valorVacunas, total</text>
+  </g>
+  <path class="line" d="M485 795v55"/>
+  <path class="inherit" d="M477 850l8-12 8 12z"/>
+  <text class="caption" x="498" y="831">contiene</text>
+</svg>
